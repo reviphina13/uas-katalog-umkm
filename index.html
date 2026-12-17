@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasar Nusantara - Katalog Produk UMKM</title>
+<meta name="description" content="Katalog produk UMKM lokal: makanan, minuman, kerajinan, dan fashion. Pesan langsung dari pembuatnya.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="lewati" href="#katalog">Langsung ke katalog</a>
+<header class="atas">
+  <a class="logo" href="#beranda">Pasar Nusantara</a>
+  <button id="btn-menu" class="btn-menu" aria-label="Buka menu" aria-expanded="false">Menu</button>
+  <nav aria-label="Navigasi utama">
+    <ul id="nav-list">
+      <li><a href="#beranda">Beranda</a></li>
+      <li><a href="#katalog">Katalog</a></li>
+      <li><a href="#pesan">Cara pesan</a></li>
+      <li><a href="#daftar-pesanan">Pesanan saya</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<section id="beranda" class="hero">
+  <div class="hero-teks">
+    <h1>Belanja langsung dari pembuatnya.</h1>
+    <p>Pasar Nusantara mengumpulkan produk UMKM lokal, dari keripik tempe sampai tas anyaman. Lihat harga dan deskripsinya, lalu pesan dalam satu formulir.</p>
+    <div class="hero-aksi">
+      <a href="#katalog" class="btn btn-utama">Lihat katalog</a>
+      <a href="#pesan" class="btn btn-garis">Cara memesan</a>
+    </div>
+    <p class="hero-info"><strong id="stat-produk">8</strong> produk dari <strong id="stat-kategori">5</strong> kategori tersedia hari ini.</p>
+  </div>
+  <div class="hero-foto" aria-hidden="true">
+    <img src="images/kopi-gayo.jpg" alt="">
+    <img src="images/totebag-batik.jpg" alt="">
+    <img src="images/madu-hutan.jpg" alt="">
+  </div>
+</section>
+
+<section id="katalog" class="blok">
+  <h2>Katalog produk</h2>
+  <p class="sub">Cari nama produk, pilih kategori, atau urutkan berdasarkan harga.</p>
+  <div class="alat">
+    <label class="kolom-cari"><span class="sr">Cari produk</span><input type="search" id="cari" placeholder="Cari produk, misalnya kopi"></label>
+    <label><span class="sr">Urutkan</span>
+      <select id="urut">
+        <option value="awal">Urutan awal</option>
+        <option value="murah">Harga terendah</option>
+        <option value="mahal">Harga tertinggi</option>
+        <option value="nama">Nama A sampai Z</option>
+      </select>
+    </label>
+  </div>
+  <div id="filter-kategori" class="filter" role="group" aria-label="Filter kategori"></div>
+  <p id="status-data" class="status" role="status" aria-live="polite">Memuat data produk...</p>
+  <p id="jumlah-hasil" class="jumlah"></p>
+  <div id="grid-produk" class="grid"></div>
+</section>
+
+<section id="pesan" class="blok blok-warna">
+  <h2>Pesan produk</h2>
+  <div class="langkah">
+    <article><h3>1. Pilih produk</h3><p>Tekan tombol Pesan pada produk yang Anda mau. Formulir terisi otomatis.</p></article>
+    <article><h3>2. Isi data pemesan</h3><p>Lengkapi nama, kontak, jumlah, dan tanggal ambil atau kirim.</p></article>
+    <article><h3>3. Konfirmasi lewat WhatsApp</h3><p>Penjual membalas dengan total bayar. Pembayaran via transfer bank, QRIS, atau bayar di tempat untuk ambil sendiri.</p></article>
+  </div>
+  <div class="pesan-wrap">
+    <form id="form-pesan" novalidate>
+      <h3>Formulir pemesanan</h3>
+      <p class="catatan-wajib">Kolom bertanda <span class="wajib">*</span> wajib diisi.</p>
+      <div class="baris">
+        <div class="grup"><label for="nama">Nama lengkap <span class="wajib">*</span></label><input id="nama" type="text" autocomplete="name" placeholder="Contoh: Budi Santoso"><small class="err" id="err-nama"></small></div>
+        <div class="grup"><label for="email">Email <span class="wajib">*</span></label><input id="email" type="email" autocomplete="email" placeholder="budi@email.com"><small class="err" id="err-email"></small></div>
+      </div>
+      <div class="baris">
+        <div class="grup"><label for="telepon">Nomor WhatsApp <span class="wajib">*</span></label><input id="telepon" type="tel" autocomplete="tel" placeholder="081234567890"><small class="err" id="err-telepon"></small></div>
+        <div class="grup"><label for="tanggal">Tanggal ambil atau kirim <span class="wajib">*</span></label><input id="tanggal" type="date"><small class="err" id="err-tanggal"></small></div>
+      </div>
+      <div class="baris">
+        <div class="grup"><label for="produk">Produk <span class="wajib">*</span></label><select id="produk"><option value="">Pilih produk</option></select><small class="err" id="err-produk"></small></div>
+        <div class="grup"><label for="jumlah">Jumlah <span class="wajib">*</span></label><input id="jumlah" type="number" min="1" max="100" value="1"><small class="err" id="err-jumlah"></small></div>
+      </div>
+      <div class="grup"><label for="metode">Cara menerima</label>
+        <select id="metode"><option value="ambil">Ambil di tempat penjual</option><option value="kirim">Dikirim ke alamat saya</option></select></div>
+      <div class="grup" id="grup-alamat" hidden><label for="alamat">Alamat pengiriman <span class="wajib">*</span></label><textarea id="alamat" rows="2" placeholder="Jalan, nomor rumah, kecamatan, kota"></textarea><small class="err" id="err-alamat"></small></div>
+      <div class="grup"><label for="catatan">Catatan tambahan</label><textarea id="catatan" rows="2" maxlength="150" placeholder="Contoh: kopi dalam bentuk biji"></textarea><small class="hitung"><span id="hitung-catatan">0</span>/150 karakter</small></div>
+      <p id="ringkasan" class="ringkasan">Pilih produk untuk melihat perkiraan total.</p>
+      <button type="submit" class="btn btn-utama">Kirim pesanan</button>
+    </form>
+    <aside class="info-bayar">
+      <h3>Informasi pemesanan</h3>
+      <ul>
+        <li><strong>Jam layanan:</strong> Senin sampai Sabtu, 08.00-17.00 WIB</li>
+        <li><strong>Pembayaran:</strong> Transfer bank, QRIS, atau bayar di tempat</li>
+        <li><strong>Pengiriman:</strong> Kurir lokal untuk area Banten, ekspedisi untuk luar kota</li>
+        <li><strong>Pesanan massal:</strong> Hubungi kami untuk harga grosir mulai 20 pcs</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section id="daftar-pesanan" class="blok">
+  <h2>Pesanan saya</h2>
+  <p class="sub">Pesanan tersimpan di browser ini, jadi tetap ada saat halaman dibuka lagi.</p>
+  <div class="tabel-wrap">
+    <table>
+      <thead><tr><th>Pemesan</th><th>Produk</th><th>Jumlah</th><th>Tanggal</th><th>Total</th><th>Aksi</th></tr></thead>
+      <tbody id="isi-pesanan"></tbody>
+    </table>
+  </div>
+  <div class="total-bar"><p>Total semua pesanan: <strong id="total-semua">Rp 0</strong></p><button id="btn-hapus-semua" class="btn btn-garis" type="button">Hapus semua pesanan</button></div>
+</section>
+</main>
+
+<footer id="kontak" class="kaki">
+  <div><h2>Kontak</h2><p>WhatsApp: 0812-7653-8363<br>Email: halo@pasarnusantara.gmail.com<br>Jl. Margaluyu Kp. kepuren RT 01 Kota Serang</p></div>
+  <div><h2>Pasar Nusantara</h2><p>Katalog UMKM untuk. Cintai Produk Lokal asli indonesia.</p></div>
+  <p class="hak">&copy; <span id="tahun">2026</span> Pasar Nusantara</p>
+</footer>
+
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-judul" style="display:none">
+  <div class="modal-kotak"><button id="modal-tutup" class="modal-tutup" aria-label="Tutup detail">&times;</button><div id="modal-isi"></div></div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/katalog.js"></script>
+</body>
+</html>
