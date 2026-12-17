@@ -46,9 +46,9 @@ Alternatif: jalankan `python -m http.server 8000` di folder proyek, lalu buka `h
 
 
 ## Screenshot
-![Beranda](screenshots/Beranda.jpg)
-![Katalog](screenshots/Katalog.jpg)
-![Formulir](screenshots/Formulir.jpg)
+![Beranda](screenshots/Beranda.png)
+![Katalog](screenshots/Katalog.png)
+![Formulir](screenshots/Formulir.png)
 
 
 ## Video tutorial
