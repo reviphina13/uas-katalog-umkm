@@ -43,6 +43,7 @@ Karena AJAX membaca file JSON, website harus dibuka lewat server lokal (bukan kl
 Alternatif: jalankan `python -m http.server 8000` di folder proyek, lalu buka `http://localhost:8000`.
 
 ## Tautan website
+https://github.com/reviphina13/uas-katalog-umkm
 
 
 ## Screenshot
